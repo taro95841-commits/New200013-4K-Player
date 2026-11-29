@@ -23,7 +23,8 @@ jobs:
           if [ ! -f "settings.gradle.kts" ] && [ -f "New200013_4K_Player/settings.gradle.kts" ]; then
             cp -r New200013_4K_Player/* .
           fi
-          ls -la
+          rm -f app/src/main/java/com/new200013/player4k/TrueColorHdrEffect.kt
+          ls -la app/src/main/java/com/new200013/player4k/
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -42,5 +43,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: New200013-4K-Player-v17.1-APK
+          name: New200013-4K-Player-v18-APK
           path: app/build/outputs/apk/debug/app-debug.apk
